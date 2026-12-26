@@ -84,6 +84,28 @@ def flow(x0, y0, w, h, gap, fade, moves, span=3.2, fill=INK, start=0):
     return f'<g fill="{fill}">{"".join(out)}</g>'
 
 
+def portrait(x0, y0, gap, fade, moves):
+    """Ramson, one dot per spot in data/portrait.json. The flow passes through and swells the dots a little."""
+    rows, out = json.loads((ROOT / "data" / "portrait.json").read_text()), []
+    for j, row in enumerate(rows):
+        for i, tone in enumerate(row):
+            x, y = x0 + (i + .5) * gap, y0 + (j + .5) * gap
+            f = tone / 99 * fade(x, y)
+            if f < .05: continue
+            u, v = (i / len(row) - .5) * 3, j / len(rows) * 2 - 1
+            rs = [f * gap * (.43 + .13 * min(1, shape(u, v, 2 * math.pi * k / 8))) for k in range(8)] if moves else [f * gap * .52]
+            head = f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{rs[0]:.1f}"'
+            still = max(rs) - min(rs) < .15
+            out.append(head + ("/>" if not moves or still else f'><animate attributeName="r" dur="{SECONDS / 2:g}s" repeatCount="indefinite" values="{";".join(map(num, rs + rs[:1]))}"/></circle>'))
+    return f'<g fill="{INK}">{"".join(out)}</g>'
+
+
+def inside(x0, y0, gap):
+    """True where the portrait is, with a little room around it, so the flow can pass behind."""
+    rows = json.loads((ROOT / "data" / "portrait.json").read_text())
+    return lambda x, y: any(0 <= (j := int((y + dy - y0) / gap)) < len(rows) and 0 <= (i := int((x + dx - x0) / gap)) < len(rows[0]) and rows[j][i] for dx in (-9, 0, 9) for dy in (-9, 0, 9))
+
+
 def save(name, w, h, body, panel=True, gap=0):
     back = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="18" fill="{BLACK}" stroke="{SEAM}"/>' if panel else ""
     (OUT / f"{name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h + gap}">{back}{body}</svg>\n')
@@ -126,7 +148,7 @@ SECTIONS = [("activity", "01", "Activity"), ("work", "02", "Work"), ("tools", "0
 
 
 def banner(name, narrow, moves):
-    w, h = (400, 470) if narrow else (880, 420)
+    w, h = (400, 512) if narrow else (880, 420)
     bar = 52 if narrow else 56
     m = 24 if narrow else 36
     s = logo.draw("Ramson.", m, bar / 2 + 7, 22, track=-40)
@@ -139,12 +161,19 @@ def banner(name, narrow, moves):
             x -= plain.width(n, 15) + 6; s += plain.draw(n, x, bar / 2 + 6, 15, "#8F8F8C"); x -= 24
     s += f'<path d="M0 {bar}H{w}" stroke="{SEAM}"/>'
     if narrow:
-        s += flow(0, bar + 2, w, 190, 8, lambda x, y: between(min(x, w - x), 0, 40) * between(y, bar, bar + 50) * between(bar + 192 - y, 0, 50), moves)
-        s += plain.draw("Ramson", m - 4, 296, 76, track=-38) + plain.draw("Granada", m - 4, 362, 76, track=-38) + plain.draw("I build simple websites.", m, 398, 21, SOFT)
-        s += chips(FACTS[:1] + [dict(text="Bohol, PH")], m, 416, w - 2 * m, 13)[0]
+        px, py, gap = 88, bar + 14, 2.565
+        body = inside(px, py, gap)
+        s += flow(0, bar + 2, w, 236, 8, lambda x, y: 0 if body(x, y) else between(min(x, w - x), 0, 40) * between(y, bar, bar + 50) * between(bar + 236 - y, 0, 60), moves, fill="#6A6A68")
+        s += portrait(px, py, gap, lambda x, y: between(bar + 236 - y, 0, 40) * between(min(x - px, px + 226 - x), 0, 30), moves)
+        s += plain.draw("Ramson", m - 4, 338, 76, track=-38) + plain.draw("Granada", m - 4, 404, 76, track=-38) + plain.draw("I build simple websites.", m, 440, 21, SOFT)
+        s += chips(FACTS[:1] + [dict(text="Bohol, PH")], m, 458, w - 2 * m, 13)[0]
     else:
-        # The dots gather on the right and thin out before they reach the lettering.
-        s += flow(330, bar + 4, 544, h - bar - 10, 9.5, lambda x, y: between(x, 440 if y < 330 else 580, 640) * between(w - x, 0, 50) * between(min(y - bar, h - y), 0, 60), moves, 3.4)
+        # The portrait stands on the right with the flow behind it, clear of the lettering.
+        px, py, gap = 500, bar + 8, 4.04
+        body = inside(px, py, gap)
+        clear = lambda x, y: between(x, 440 if y < 330 else 580, 640)
+        s += flow(330, bar + 4, 544, h - bar - 10, 9.5, lambda x, y: 0 if body(x, y) else clear(x, y) * between(w - x, 0, 50) * between(min(y - bar, h - y), 0, 60), moves, 3.4, "#6A6A68")
+        s += portrait(px, py, gap, lambda x, y: (between(x, 575, 600) if y > 340 else 1) * between(h - 4 - y, 0, 30) * between(px + 355 - x, 0, 40), moves)
         s += plain.draw("Ramson", m - 6, 182, 104, track=-38) + plain.draw("Granada", m - 6, 276, 104, track=-38) + plain.draw("I build simple websites.", m, 322, 24, SOFT)
         s += chips(FACTS, m, 354, w - 2 * m, 14)[0]
     save(name, w, h, s)
