@@ -1,6 +1,6 @@
 <!-- Pictures are drawn by scripts/build.py and this file by scripts/readme.py. The activity panel updates itself every day. -->
 
-<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/banner-phone-still.svg?v=51e66df3"><source media="(max-width: 600px)" srcset="assets/banner-phone.svg?v=efa83d8a"><source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.svg?v=044f4879"><img src="assets/banner.svg?v=8ed910ca" width="100%" alt="Ramson Granada. I build simple websites. Open for website projects. Bohol, Philippines. University of San Carlos. On the right, a portrait of me made of dots."></picture>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/banner-phone-still.svg?v=5aed3ce2"><source media="(max-width: 600px)" srcset="assets/banner-phone.svg?v=bba149c5"><source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.svg?v=9099199c"><img src="assets/banner.svg?v=e84171c9" width="100%" alt="Ramson Granada. I build simple websites. Open for website projects. Bohol, Philippines. University of San Carlos."></picture>
 
 I’m a second-year Computer Science student who makes landing pages, online shops and booking websites. **[Message me on Instagram](https://ig.me/m/rmsn_grnd)** if you need one.
 
