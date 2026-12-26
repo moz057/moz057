@@ -17,7 +17,7 @@ OUT = ROOT / "assets"
 OUT.mkdir(exist_ok=True)
 
 BLACK, INK, SOFT, SEAM = "#0E0E0E", "#F2F2F0", "#B5B5B2", "#3A3A39"
-SECONDS, FRAMES = 28, 16
+SECONDS, FRAMES = 4, 16
 
 
 class Face:
