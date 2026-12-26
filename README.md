@@ -1,44 +1,33 @@
-<picture>
-  <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/banner-dark-still.svg">
-  <source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-light-still.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-  <img src="assets/banner-light.svg" width="100%" alt="Ramson Granada. I build simple websites.">
-</picture>
+<!-- Pictures are drawn by scripts/build.py and this file by scripts/readme.py. The activity panel updates itself every day. -->
 
-I’m a second-year Computer Science student at the University of San Carlos, from Bohol, Philippines. I’m open for website projects.
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/banner-phone-still.svg"><source media="(max-width: 600px)" srcset="assets/banner-phone.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/banner-still.svg"><img src="assets/banner.svg" width="100%" alt="Ramson Granada. I build simple websites. Open for website projects. Bohol, Philippines. University of San Carlos."></picture>
 
-- **Landing pages** that say what you offer and get people to message you
-- **Online shops** that show your products and take orders
-- **Booking websites** where customers pick a date without a long chat
+I’m a second-year Computer Science student who makes landing pages, online shops and booking websites. **[Message me on Instagram](https://ig.me/m/rmsn_grnd)** if you need one.
 
-**[Message me on Instagram](https://ig.me/m/rmsn_grnd)** or [send an email](mailto:ramsonmaxwell57@gmail.com)
+<h2><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-activity-phone-still-dark.svg"><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/heading-activity-phone-still-light.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/heading-activity-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/heading-activity-phone-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-activity-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/heading-activity-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/heading-activity-dark.svg"><img src="assets/heading-activity-light.svg" width="100%" alt="Activity"></picture></h2>
 
-## Projects
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/activity-phone-still.svg"><source media="(max-width: 600px)" srcset="assets/activity-phone.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/activity-still.svg"><img src="assets/activity.svg" width="100%" alt="My GitHub activity over the past year: contributions, active days, a calendar with one dot a day, and the languages I use most"></picture>
 
-<a href="https://last-shot.dcism.org/"><img src="assets/last-shot.webp" width="100%" alt="Last Shot: a pixel-art Western town at sunset with three cowboys"></a>
+<h2><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-work-phone-still-dark.svg"><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/heading-work-phone-still-light.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/heading-work-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/heading-work-phone-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-work-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/heading-work-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/heading-work-dark.svg"><img src="assets/heading-work-light.svg" width="100%" alt="Work"></picture></h2>
 
-### Last Shot
+<p align="center">
+<a href="https://last-shot.dcism.org/"><img src="assets/project-last-shot.svg" width="392" alt="Last Shot: a Western party game for two to six players. JavaScript, Node.js, Socket.IO."></a>
+<a href="https://campus-connect-lyart-gamma.vercel.app/"><img src="assets/project-campus-connect.svg" width="392" alt="CampusConnect: campus events, waitlists and QR check-in. React, TypeScript, Supabase."></a>
+<a href="https://noteloop-ais.vercel.app/"><img src="assets/project-noteloop.svg" width="392" alt="Noteloop: a group course project that turns lecture notes into a practice quiz. JavaScript, Node.js, Gemini."></a>
+<a href="https://github.com/moz057/portfolio-2.0"><img src="assets/project-portfolio.svg" width="392" alt="My portfolio: my own site in black and white, still in progress. HTML, CSS, JavaScript."></a>
+</p>
 
-A Western party game for two to six players, where the answer nobody else picks hits hardest.<br>
-JavaScript, Node.js, Socket.IO, Canvas<br>
-[Play it](https://last-shot.dcism.org/) · [Code](https://github.com/moz057/LAST-SHOT)
+<p align="center">See the code: <a href="https://github.com/moz057/LAST-SHOT">Last Shot</a>, <a href="https://github.com/moz057/campus-connect">CampusConnect</a>, <a href="https://github.com/moz057/noteloop-ais">Noteloop</a>, <a href="https://github.com/moz057/portfolio-2.0">my portfolio</a></p>
 
-<br>
+<h2><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-tools-phone-still-dark.svg"><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/heading-tools-phone-still-light.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/heading-tools-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/heading-tools-phone-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-tools-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/heading-tools-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/heading-tools-dark.svg"><img src="assets/heading-tools-light.svg" width="100%" alt="Tools"></picture></h2>
 
-<a href="https://campus-connect-lyart-gamma.vercel.app/"><img src="assets/campus-connect.webp" width="100%" alt="CampusConnect: an events page with search, categories and a calendar"></a>
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/tools-phone-still.svg"><source media="(max-width: 600px)" srcset="assets/tools-phone.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/tools-still.svg"><img src="assets/tools.svg" width="100%" alt="Languages: JavaScript, TypeScript, HTML, CSS, SQL. Frameworks: React, Node.js, Express, Socket.IO, Tailwind CSS. Data and hosting: Supabase, Vite, Vercel, Git."></picture>
 
-### CampusConnect
+<h2><picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-contact-phone-still-dark.svg"><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/heading-contact-phone-still-light.svg"><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="assets/heading-contact-phone-dark.svg"><source media="(max-width: 600px)" srcset="assets/heading-contact-phone-light.svg"><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/heading-contact-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/heading-contact-still-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/heading-contact-dark.svg"><img src="assets/heading-contact-light.svg" width="100%" alt="Contact"></picture></h2>
 
-Campus events and organizations in one place, designed for University of San Carlos students. I worked on registration, waitlists and QR check-in.<br>
-React, TypeScript, Supabase<br>
-[Open it](https://campus-connect-lyart-gamma.vercel.app/) · [Code](https://github.com/moz057/campus-connect)
+<p align="center">
+<a href="https://ig.me/m/rmsn_grnd"><img src="assets/contact-instagram.svg" width="392" alt="Instagram: @rmsn_grnd"></a>
+<a href="mailto:ramsonmaxwell57@gmail.com"><img src="assets/contact-email.svg" width="392" alt="Email: ramsonmaxwell57@gmail.com"></a>
+</p>
 
-<br>
-
-<a href="https://noteloop-ais.vercel.app/"><img src="assets/noteloop.webp" width="100%" alt="Noteloop: a box filled with physics notes, ready to become a quiz"></a>
-
-### Noteloop
-
-A group course project that turns lecture notes into a practice quiz and explains each answer.<br>
-JavaScript, Node.js, Gemini<br>
-[Try it](https://noteloop-ais.vercel.app/) · [Code](https://github.com/moz057/noteloop-ais)
+<picture><source media="(max-width: 600px) and (prefers-reduced-motion: reduce)" srcset="assets/footer-phone-still.svg"><source media="(max-width: 600px)" srcset="assets/footer-phone.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/footer-still.svg"><img src="assets/footer.svg" width="100%" alt=""></picture>
